@@ -9,14 +9,20 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.square.squareapp",
+      "infoPlist": {
+        "UIBackgroundModes": ["fetch"]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": ["RECEIVE_BOOT_COMPLETED", "FOREGROUND_SERVICE"],
+      "edgeToEdgeEnabled": true,
+      "package": "com.square.squareapp"
     },
     "web": {
       "bundler": "metro",
@@ -33,10 +39,18 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      ["expo-task-manager"],
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a510fa00-17e8-46a2-8662-3c81114a14b5"
+      }
     }
   }
 }
